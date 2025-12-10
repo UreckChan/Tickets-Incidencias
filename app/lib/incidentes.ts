@@ -1,6 +1,7 @@
 "use server";
 
 import postgres from "postgres";
+import { Usuario } from "./definitions";
 
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: "require" });
 
@@ -27,8 +28,8 @@ export async function obtenerIncidentePorId(id: string) {
     return data[0];
 }
 
-export async function obtenerUsuarios() {
-  const data = await sql`
+export async function obtenerUsuarios(): Promise<Usuario[]> {
+  const data = await sql<Usuario[]>`
     SELECT id, nombre, email
     FROM usuarios
     ORDER BY nombre ASC

@@ -5,14 +5,9 @@ import { crearIncidente } from "../lib/crearIncidente";
 import { useActionState, useEffect } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { Usuario } from "../lib/definitions";
 
 const initialState = { error: undefined, success: false };
-
-type Usuario = {
-  id: string;
-  nombre: string;
-  email: string;
-};
 
 export default function FormularioIncidente({ usuarios }: { usuarios: Usuario[] }) {
   const [state, formAction] = useActionState(crearIncidente, initialState);
